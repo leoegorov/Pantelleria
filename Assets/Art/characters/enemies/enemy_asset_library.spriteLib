@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e6fedc2472449cead18ef23b5cb30d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Library:
+  - m_Name: enemies
+    m_Hash: 939674174
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: pryg
+      m_Hash: 807794170
+      m_Sprite: {fileID: 21300000, guid: 3b419ecefa8fe47069900875c2a3b873, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 3b419ecefa8fe47069900875c2a3b873, type: 3}
+    - m_Name: defak_man
+      m_Hash: 1059903643
+      m_Sprite: {fileID: 21300000, guid: cf5a82974247e41c798408342202fdff, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: cf5a82974247e41c798408342202fdff, type: 3}
+    - m_Name: enot
+      m_Hash: 452525130
+      m_Sprite: {fileID: 21300000, guid: 46c22e95bf3d04b3ba4f5d74ac4f9820, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 46c22e95bf3d04b3ba4f5d74ac4f9820, type: 3}
+    - m_Name: kolobok
+      m_Hash: 565106433
+      m_Sprite: {fileID: 21300000, guid: d8a939ecfe1c944a0862364f2020b578, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: d8a939ecfe1c944a0862364f2020b578, type: 3}
+    - m_Name: kosak
+      m_Hash: 1001677355
+      m_Sprite: {fileID: 21300000, guid: 8de464a13de20497cbb719bb4bc95b1a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 8de464a13de20497cbb719bb4bc95b1a, type: 3}
+    - m_Name: fasho
+      m_Hash: 894742265
+      m_Sprite: {fileID: 21300000, guid: b724b185e9130483e9eae3cbdc11d267, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: b724b185e9130483e9eae3cbdc11d267, type: 3}
+    - m_Name: fly
+      m_Hash: 327844787
+      m_Sprite: {fileID: 21300000, guid: 390600087a5df4c53bf6b5c94095b563, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 390600087a5df4c53bf6b5c94095b563, type: 3}
+    - m_Name: ork
+      m_Hash: 1000601259
+      m_Sprite: {fileID: 21300000, guid: 8ee6cd1522b29406eaf93d41a4221d75, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 8ee6cd1522b29406eaf93d41a4221d75, type: 3}
+    - m_Name: piramida
+      m_Hash: 9082340
+      m_Sprite: {fileID: 21300000, guid: 656d853dc3d224f4faae161ad4bf55f5, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 656d853dc3d224f4faae161ad4bf55f5, type: 3}
+    - m_Name: smok
+      m_Hash: 549734309
+      m_Sprite: {fileID: 21300000, guid: aa9c71488880f45638224dc85aa06b77, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: aa9c71488880f45638224dc85aa06b77, type: 3}
+    - m_Name: tacker
+      m_Hash: 246629207
+      m_Sprite: {fileID: 21300000, guid: 45fde3497eca3418db1c4dd553463a0e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 45fde3497eca3418db1c4dd553463a0e, type: 3}
+    - m_Name: voodoo
+      m_Hash: 606609643
+      m_Sprite: {fileID: 21300000, guid: 8c0a0f7f8554a4127b48113712fabf18, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 8c0a0f7f8554a4127b48113712fabf18, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 12
+  m_PrimaryLibraryGUID: 
+  m_ModificationHash: 638261888842530680
+  m_Version: 1

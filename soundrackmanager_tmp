@@ -1,0 +1,335 @@
+using UnityEngine;
+
+public class AudioManager : MonoBehaviour
+{
+    public AudioSource loop0; // Reference to the audio source
+    public AudioSource loop1; 
+    public AudioSource tran2; 
+    public AudioSource loop3; 
+    public AudioSource end4;  
+
+    // public float loopStartTime; // Time in seconds to start the loop
+    // public float loopEndTime; // Time in seconds to end the loop
+
+    private AudioSource playingLoop;
+    private AudioSource activeLoop;
+    public bool isLooping = true;
+
+    void Start() {
+        playingLoop = loop0;
+        activeLoop = loop0;
+
+        StartSoundtrack();
+    }
+
+    void Update()
+    {
+        // If the playingLoop was changed, stop the previous one and start the new one
+        playingLoop = activeLoop;
+
+        // Calculate loopStartTime and loopEndTime from playingLoop.clip.length
+        float loopStartTime = 0.1f;
+        float loopEndTime = playingLoop.clip.length;
+
+        // AudioSource information
+        Debug.Log("AudioSource: " + playingLoop);
+        Debug.Log("AudioSource.clip: " + playingLoop.clip);
+        Debug.Log("playingLoop.time: " + playingLoop.time);
+        Debug.Log("loopEndTime: " + loopEndTime);
+
+        // If looping, make sure to loop between the specified start and end times
+        if (playingLoop.time >= loopEndTime)
+        {
+            if (isLooping) {
+                playingLoop.Stop();
+                playingLoop.time = loopStartTime;
+                
+            }
+            else {   // If not looping, increace active (cued) soundtrack
+                int num = GetActiveSoundtrack();
+                num++;
+                ChangeActiveSoundtrack(num);
+                // If the playingLoop changed, stop the previous one and start the new one
+                playingLoop = activeLoop;
+            }
+
+            // End of loop, play something
+            playingLoop.Play();
+        }
+
+    }
+
+    public void ChangeActiveSoundtrack(int num)
+    {
+        switch (num)
+        {
+            case 0:
+                activeLoop = loop0;
+                isLooping = true;
+                break;
+            case 1:
+                activeLoop = loop1;
+                isLooping = true;
+                break;
+            case 2:
+                activeLoop = tran2;
+                isLooping = false;
+                break;
+            case 3:
+                activeLoop = loop3;
+                isLooping = true;
+                break;
+            case 4:
+                activeLoop = end4;
+                isLooping = false;
+                break;
+            default:
+                activeLoop = loop0;
+                StopSoundtrack();
+                break;
+        }
+    }
+
+    public int GetActiveSoundtrack()
+    {
+        if (activeLoop == loop0)
+        {
+            return 0;
+        }
+        else if (activeLoop == loop1)
+        {
+            return 1;
+        }
+        else if (activeLoop == tran2)
+        {
+            return 2;
+        }
+        else if (activeLoop == loop3)
+        {
+            return 3;
+        }
+        else if (activeLoop == end4)
+        {
+            return 4;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
+    public void StartSoundtrack()
+    {
+        playingLoop.Play();
+    }
+    public void StopSoundtrack()
+    {
+        playingLoop.Stop();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+using UnityEngine;
+
+public class AudioManager : MonoBehaviour
+{
+    [System.Serializable]
+    public class Loop
+    {
+        public AudioClip clip;
+        public bool progressAfterEnd; // Whether to progress to the next loop when this one ends
+    }
+
+    public Loop[] loops;
+    private AudioSource audioSource;
+    private int currentLoop = 0;
+    private int cuedLoop = 0;
+    private bool isCued = false;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+        PlayLoop(currentLoop);
+    }
+
+    void Update()
+    {
+        Debug.Log("Current loop: " + currentLoop);
+        Debug.Log("Cued loop: " + cuedLoop);
+
+        if (cuedLoop != currentLoop) {
+            isCued = true;
+        }
+        else {
+            isCued = false;
+        }       
+        Debug.Log("Is cued: " + isCued);
+
+        if (isCued)
+        {
+            currentLoop = cuedLoop;
+        }
+
+        if (!audioSource.isPlaying)
+
+        // Debug.Log("if (!audioSource.isPlaying)");
+        {
+            if (loops[currentLoop].progressAfterEnd)
+            {
+                // Debug.Log("if (loops[currentLoop].progressAfterEnd || isCued)");
+                currentLoop++;
+                if (currentLoop >= loops.Length)
+                {
+                    // Debug.Log("if (currentLoop >= loops.Length)");
+                    currentLoop = 0; // Restart from the beginning
+                }
+                cuedLoop = currentLoop;
+            }
+
+            // if (isCued)
+            // {
+            //     // Debug.Log("if (loops[currentLoop].progressAfterEnd || isCued)");
+            //     currentLoop++;
+            //     if (currentLoop >= loops.Length)
+            //     {
+            //         // Debug.Log("if (currentLoop >= loops.Length)");
+            //         currentLoop = 0; // Restart from the beginning
+            //     }
+            //     cuedLoop = currentLoop;
+            // }
+
+            PlayLoop(currentLoop);
+        }
+    }
+
+    private void PlayLoop(int loopIndex)
+    {
+        audioSource.clip = loops[loopIndex].clip;
+        audioSource.loop = !loops[loopIndex].progressAfterEnd; // Use Unity's looping if not progressing to the next loop
+        audioSource.Play();
+    }
+
+    public void PlayNextLoop()
+    {
+        cuedLoop++;
+        if (cuedLoop >= loops.Length)
+        {
+            cuedLoop = 0; // Restart from the beginning if you've reached the end
+        }
+        // PlayLoop(currentLoop);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+using UnityEngine;
+
+public class AudioManager : MonoBehaviour
+{
+    [System.Serializable]
+    public class Loop
+    {
+        public AudioClip clip;
+        public bool progressAfterEnd;
+    }
+
+    public Loop[] loops;
+
+    private int currentLoop = 0;
+    private AudioSource audioSource;
+    private bool cueNextLoop = false;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+        StartCurrentLoop();
+    }
+
+    void Update()
+    {
+        Debug.Log("Current Time: " + audioSource.time + " / " + audioSource.clip.length);
+
+        if (!audioSource.isPlaying && audioSource.time >= audioSource.clip.length - 0.50f)
+        {
+            if (loops[currentLoop].progressAfterEnd || cueNextLoop)
+            {
+                Debug.Log("Playing next loop");
+                PlayNextLoop();
+            }
+            else
+            {
+                Debug.Log("Replaying current loop");
+                StartCurrentLoop();
+            }
+
+            cueNextLoop = false; // Reset the cue
+        }
+    }
+
+    public void StartCurrentLoop()
+    {
+        audioSource.clip = loops[currentLoop].clip;
+        audioSource.Play();
+    }
+
+    public void PlayNextLoop()
+    {
+        currentLoop++;
+        if (currentLoop >= loops.Length) currentLoop = 0;
+        StartCurrentLoop();
+    }
+
+    public void CueNextLoop()
+    {
+        cueNextLoop = true;
+    }
+}
+
